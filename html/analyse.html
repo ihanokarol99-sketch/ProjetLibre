@@ -88,11 +88,18 @@
 
                 <h2>Analyse personnalisée par IA</h2>
 
-                <p id="statut-ia" role="status">
-                    Analyse de votre CV en cours...
+                <p id="statut-ia" role="status" aria-live="polite">
+                     Préparation de votre analyse...
                 </p>
 
                 <div id="resultat-ia"></div>
+            <button 
+                type="button"
+                id="btn-reessayer"
+                class="btn"
+                hidden>
+                Réessayer l'analyse
+            </button>    
 
             </div>
 
@@ -216,9 +223,9 @@
             <!-- BOUTONS -->
             <div class="analyse-buttons">
 
-                <a href="questionnaire.html"
+                <a href="téléversement.html"
                    class="btn retour-btn">
-                    Retour au questionnaire
+                    Nouvelle analyse
                 </a>
 
                 <a href="carriere.html"
@@ -239,6 +246,7 @@
         </p>
     </footer>
 
+    <script src="../js/config.js"></script>
     <script src="../js/analyse.js"></script>
 
 </body>

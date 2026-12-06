@@ -6,9 +6,7 @@ const texteCV = sessionStorage.getItem("texteCV");
 
 const statutIA = document.getElementById("statut-ia");
 const resultatIA = document.getElementById("resultat-ia");
-
-const URL_WEBHOOK = "";
-
+const btnReessayer = document.getElementById("btn-reessayer");
 
 // 2. Vérifier si les réponses existent
 
@@ -31,6 +29,11 @@ if (donnees !== null) {
         profil.pays || "Non renseigné";
 
     lancerAnalyse(profil, texteCV);
+    btnReessayer.addEventListener("click", function () {
+
+    lancerAnalyse(profil, texteCV);
+
+});
 
 } else {
 
@@ -44,12 +47,7 @@ if (donnees !== null) {
 
 async function lancerAnalyse(profil, texteCV) {
 
-    if (!texteCV) {
-
-        statutIA.textContent = "Aucun CV trouvé.";
-        return;
-
-    }
+    btnReessayer.hidden = true;
 
     // Vérifier si une analyse existe déjà
 
@@ -80,16 +78,30 @@ async function lancerAnalyse(profil, texteCV) {
 
     }
 
+    if (!texteCV) {
+
+        statutIA.textContent = "Aucun CV trouvé.";
+        return;
+
+    }
+
     // Si aucune analyse n'existe, contacter Make
 
-    statutIA.textContent =
-        "Analyse de votre CV en cours...";
+        statutIA.textContent =
+    "Analyse de votre CV en cours...";
 
-    try {
+    // Limiter le temps d'attente à 90 secondes
+    const controleur = new AbortController();
 
+    const delai = setTimeout(function () {
+    controleur.abort();
+    }, 90000);
+
+try {
         const reponse = await fetch(URL_WEBHOOK, {
 
             method: "POST",
+            signal: controleur.signal,
 
             headers: {
                 "Content-Type": "application/json"
@@ -108,6 +120,12 @@ async function lancerAnalyse(profil, texteCV) {
             })
 
         });
+
+        if (reponse.status === 429) {
+
+            throw new Error("LIMITE_REQUETES");
+
+        }
 
         if (!reponse.ok) {
 
@@ -144,25 +162,51 @@ async function lancerAnalyse(profil, texteCV) {
             JSON.stringify(analyse)
         );
 
+        // Supprimer le texte du CV après une analyse réussie
+        sessionStorage.removeItem("texteCV");
+
         statutIA.textContent = "Analyse terminée !";
 
         resultatIA.textContent =
             "Vos résultats personnalisés sont disponibles ci-dessous.";
 
-    } catch (erreur) {
+   } catch (erreur) {
 
-        statutIA.textContent =
-            "Impossible de réaliser l'analyse.";
+    statutIA.textContent =
+        "Impossible de réaliser l'analyse.";
+
+    if (erreur.name === "AbortError") {
 
         resultatIA.textContent =
-            "Veuillez réessayer.";
+            "L'analyse prend trop de temps. Veuillez réessayer.";
 
-        console.error(erreur);
+    } else if (erreur.message === "LIMITE_REQUETES") {
+
+        resultatIA.textContent =
+            "Notre service IA est temporairement surchargé. Veuillez patienter quelques instants avant de réessayer.";
+
+    } else if (erreur.message === "Résultat IA invalide") {
+
+        resultatIA.textContent =
+            "L'intelligence artificielle a retourné un résultat incomplet. Veuillez réessayer.";
+
+    } else {
+
+        resultatIA.textContent =
+            "Le service d'analyse est temporairement indisponible. Veuillez réessayer.";
 
     }
 
-}
+    btnReessayer.hidden = false;
 
+    console.error(erreur);
+
+} finally {
+
+    clearTimeout(delai);
+
+}
+}
 // 4. Afficher les résultats de l'analyse
 
 function afficherAnalyse(analyse) {

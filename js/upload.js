@@ -89,6 +89,16 @@ async function extraireTextePDF(file) {
 
     try {
 
+        // Limiter le nombre de pages du CV
+
+        if (pdf.numPages > 10) {
+
+            throw new Error(
+            "Le CV ne doit pas dépasser 10 pages."
+            );
+
+        }
+
         for (let i = 1; i <= pdf.numPages; i++) {
 
             const page = await pdf.getPage(i);
@@ -121,18 +131,53 @@ async function extraireTextePDF(file) {
 
 function filtrerInformations(texte) {
 
-    // Supprimer les adresses courriel
+    // Masquer les adresses courriel
 
     texte = texte.replace(
         /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi,
         "[Courriel masqué]"
     );
 
-    // Supprimer certains numéros de téléphone
+    // Masquer les numéros de téléphone nord-américains
 
     texte = texte.replace(
         /(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}\b/g,
         "[Téléphone masqué]"
+    );
+
+    // Masquer certains numéros de téléphone internationaux
+
+    texte = texte.replace(
+    /\+\d{1,3}(?:[\s.-]?\d){7,12}\b/g,
+    "[Téléphone masqué]"
+    );
+
+    // Masquer les codes postaux canadiens
+
+    texte = texte.replace(
+        /\b[A-Z]\d[A-Z]\s?\d[A-Z]\d\b/gi,
+        "[Code postal masqué]"
+    );
+
+    // Masquer les numéros d'assurance sociale
+
+    texte = texte.replace(
+        /\b\d{3}[\s-]?\d{3}[\s-]?\d{3}\b/g,
+        "[Numéro personnel masqué]"
+    );
+
+    // Masquer certaines adresses résidentielles
+
+    texte = texte.replace(
+        /\b\d{1,6}\s+(?:rue|avenue|boulevard|chemin|route|impasse)\s+[^\n,;]+/gi,
+        "[Adresse masquée]"
+    );
+
+    // Masquer les liens Internet
+
+    texte = texte.replace(
+        /(?:https?:\/\/|www\.)[^\s]+/gi,
+        "[Lien masqué]"
     );
 
     return texte;
@@ -193,15 +238,15 @@ continueBtn.addEventListener("click", async function () {
 
     } catch (erreur) {
 
-        fileMessage.textContent =
-            "Erreur : impossible de lire le CV. " +
-            "Veuillez choisir un PDF contenant du texte.";
+    fileMessage.textContent =
+        erreur.message === "Le CV ne doit pas dépasser 10 pages."
+            ? erreur.message
+            : "Impossible de lire le CV. Veuillez choisir un PDF contenant du texte.";
 
-        fileMessage.className = "error";
+    fileMessage.className = "error";
 
-        continueBtn.disabled = false;
-        cvFile.disabled = false;
+    continueBtn.disabled = false;
+    cvFile.disabled = false;
 
     }
-
-});
+});ss

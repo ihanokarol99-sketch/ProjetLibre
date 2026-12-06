@@ -57,6 +57,7 @@
                         type="text"
                         id="poste"
                         placeholder="Ex. : Analyste cybersécurité"
+                        maxlength="150"
                         required>
                 </div>
 
@@ -92,9 +93,8 @@
                     </label>
 
                     <select id="secteur" required>
-                        <option value="">Sélectionnez un secteur</option>
 
-                        <option value="">Sélectionnez un secteur</option>
+                            <option value="">Sélectionnez un secteur</option>
                             <option value="Informatique">Informatique et technologie</option>
                             <option value="Finance">Finance et banque</option>
                             <option value="Comptabilité">Comptabilité et audit</option>
@@ -117,6 +117,8 @@
                     <input type="text"
                     id="autre-secteur"
                     placeholder="Précisez votre secteur"
+                    maxlength="150"
+                    aria-label="Précisez votre secteur"
                     hidden>
                 </div>
 
@@ -142,6 +144,8 @@
                     <input type="text"
                     id="autre-objectif"
                     placeholder="Précisez votre objectif"
+                    maxlength="150"
+                    aria-label="Précisez votre secteur"
                     hidden>
                 </div>
 
@@ -188,7 +192,8 @@
                     <input
                         type="text"
                         id="pays"
-                        placeholder="Ex. : Canada"
+                        placeholder="Ex. : Canada, France, Sénégal"
+                        maxlength="150"
                         required>
                 </div>
 

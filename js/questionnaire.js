@@ -12,6 +12,14 @@ const message = document.getElementById(
     "questionnaire-message"
 );
 
+// Vérifier la présence du CV
+
+if (!sessionStorage.getItem("texteCV")) {
+
+    window.location.replace("téléversement.html");
+
+}
+
 
 // 2. Récupérer les champs personnalisés
 
@@ -26,11 +34,15 @@ const autreObjectif = document.getElementById("autre-objectif");
 
 function gererAutre(choix, champ) {
 
-    champ.hidden = choix.value !== "Autre";
+    const estAutre = choix.value === "Autre";
 
-    if (choix.value !== "Autre") {
+    champ.hidden = !estAutre;
+    champ.required = estAutre;
+
+    if (!estAutre) {
         champ.value = "";
     }
+
 }
 
 choixSecteur.addEventListener("change", function () {
@@ -97,6 +109,21 @@ formulaire.addEventListener("submit", function (event) {
         return;
     }
 
+    // Limiter la longueur des réponses
+
+if (
+    poste.length > 150 ||
+    secteur.length > 150 ||
+    objectif.length > 150 ||
+    pays.length > 150
+) {
+
+    message.textContent =
+        "Une réponse dépasse la longueur maximale autorisée.";
+
+    return;
+
+}
 
     // 7. Regrouper les informations
 

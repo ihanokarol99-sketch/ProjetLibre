@@ -77,7 +77,7 @@
                 </div>
 
                 <p class="file-info">
-                    PDF uniquement - Taille maximale : 5 Mo
+                    PDF uniquement - Taille maximale : 5 Mo - 10 pages maximum
                 </p>
 
                 <!-- MESSAGE DE VALIDATION -->
@@ -87,10 +87,13 @@
 
                 <!-- BOUTON CONTINUER -->
                 <label>
-                <input type="checkbox" id="consentement">
-                J'accepte le traitement du contenu de mon CV pour obtenir une analyse personnalisée.
+                <input type="checkbox" id="consentement" required>
+
+                J'accepte que le contenu de mon CV soit traité
+                et transmis à un service externe d'intelligence
+                artificielle afin d'obtenir une analyse
+                et des conseils personnalisés.
                 </label>
-                
                 <button
                     id="continue-btn"
                     class="btn continue-btn"
@@ -100,12 +103,18 @@
                 </button>
 
                 <p class="privacy-info">
-                    <p class="privacy-info">
-                    🔒 Votre fichier PDF est lu directement dans votre
-                    navigateur et n'est pas enregistré sur nos serveurs.
-                    Le texte nécessaire à l'analyse sera transmis
-                    à un service d'intelligence artificielle.
-                   </p>
+                🔒 Votre fichier PDF est lu directement dans
+                votre navigateur.
+
+                Certaines informations personnelles sont masquées
+                avant la transmission du texte à un service
+                externe d'intelligence artificielle.
+
+                Le texte du CV est conservé temporairement dans
+                votre navigateur et supprimé après une analyse réussie.
+
+                Le fichier PDF lui-même n'est pas transmis
+                au service externe.
                 </p>
 
             </div>

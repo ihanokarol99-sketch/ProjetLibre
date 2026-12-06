@@ -32,7 +32,8 @@ if (resultat !== null) {
         afficherListe("carriere-plan", analyse.planAction);
 
         document.getElementById("statut-carriere").textContent =
-            "Recommandations personnalisées générées par IA.";
+            "Recommandations personnalisées générées par IA." +
+            "Ces conseils sont indicatifs et doivent être vérifiés.";
 
     } catch (erreur) {
         console.error(erreur);
@@ -49,7 +50,7 @@ if (resultat !== null) {
 function afficherMetiers(metiers) {
     const conteneur = document.getElementById("carriere-metiers");
 
-    conteneur.innerHTML = "";
+    conteneur.textContent = "";
 
     if (!Array.isArray(metiers) || metiers.length === 0) {
         conteneur.textContent = "Aucun métier proposé.";
@@ -57,6 +58,10 @@ function afficherMetiers(metiers) {
     }
 
     metiers.forEach(metier => {
+
+        if (!metier) {
+            return;
+        }
         const carte = document.createElement("article");
         carte.className = "carriere-card";
 
@@ -80,7 +85,7 @@ function afficherMetiers(metiers) {
 function afficherListe(id, elements) {
     const liste = document.getElementById(id);
 
-    liste.innerHTML = "";
+    liste.textContent= "";
 
     if (!Array.isArray(elements) || elements.length === 0) {
         const li = document.createElement("li");
