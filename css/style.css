@@ -989,3 +989,15 @@ footer {
         width: 100%;
     }
 }
+
+
+#resultat-ia {
+    white-space: pre-wrap;
+    line-height: 1.8;
+    overflow-wrap: break-word;
+}
+
+#statut-ia {
+    font-weight: bold;
+    margin-bottom: 15px;
+}
