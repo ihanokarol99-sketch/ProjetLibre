@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -43,12 +44,8 @@
 
             <p class="analyse-description">
                 Découvrez les points forts de votre CV
-                et les éléments à améliorer.
-            </p>
-
-            <p class="analyse-demo">
-                Mode démonstration :
-                résultats fictifs, sans analyse IA.
+                et les éléments à améliorer grâce
+                à l'intelligence artificielle.
             </p>
 
             <!-- RÉSUMÉ DU PROFIL -->
@@ -85,64 +82,94 @@
                 </p>
 
             </div>
-             <!-- RESULTAT DE L'INTELLIGENCE ARTIFICIELLE -->
 
+            <!-- STATUT DE L'ANALYSE IA -->
             <div class="analyse-card">
 
                 <h2>Analyse personnalisée par IA</h2>
 
-                <p id="statut-ia">
-                Analyse de votre CV en cours...
+                <p id="statut-ia" role="status">
+                    Analyse de votre CV en cours...
                 </p>
 
                 <div id="resultat-ia"></div>
 
             </div>
 
-            <!-- INDICATEURS FICTIFS -->
+            <!-- INDICATEURS PERSONNALISÉS -->
             <div class="analyse-card">
 
-                <h2>Évaluation illustrative du CV</h2>
+                <h2>Évaluation personnalisée du CV</h2>
 
+                <!-- SCORE GLOBAL -->
                 <div class="analyse-score">
 
-                    <p>Présentation du CV : 80 %</p>
+                    <p>
+                        Score global :
+                        <span id="score-global">--</span> %
+                    </p>
 
                     <div class="progression">
-                        <div class="barre barre-verte"></div>
+                        <div id="barre-global"
+                             class="barre barre-verte"
+                             style="width: 0%;">
+                        </div>
                     </div>
 
                 </div>
 
+                <!-- SCORE DE CLARTÉ -->
                 <div class="analyse-score">
 
-                    <p>Clarté du contenu : 65 %</p>
+                    <p>
+                        Clarté du contenu :
+                        <span id="score-clarte">--</span> %
+                    </p>
 
                     <div class="progression">
-                        <div class="barre barre-clarte"></div>
+                        <div id="barre-clarte"
+                             class="barre barre-clarte"
+                             style="width: 0%;">
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- SCORE DE PERTINENCE -->
+                <div class="analyse-score">
+
+                    <p>
+                        Pertinence professionnelle :
+                        <span id="score-pertinence">--</span> %
+                    </p>
+
+                    <div class="progression">
+                        <div id="barre-pertinence"
+                             class="barre barre-verte"
+                             style="width: 0%;">
+                        </div>
                     </div>
 
                 </div>
 
                 <p class="score-note">
-                    Ces valeurs sont des exemples.
-                    Elles ne représentent pas une
-                    évaluation réelle du CV.
+                    Ces scores sont des estimations
+                    générées par l'intelligence artificielle.
+                    Ils ne constituent pas une évaluation
+                    officielle du CV.
                 </p>
 
             </div>
 
-            <!-- POINTS FORTS ET FAIBLES -->
+            <!-- POINTS FORTS ET POINTS À AMÉLIORER -->
             <div class="analyse-columns">
 
                 <article class="analyse-card">
 
                     <h2>✅ Points forts</h2>
 
-                    <ul>
-                        <li>Structure claire du CV</li>
-                        <li>Compétences bien présentées</li>
-                        <li>Expériences organisées</li>
+                    <ul id="points-forts">
+                        <li>En attente de l'analyse...</li>
                     </ul>
 
                 </article>
@@ -151,10 +178,8 @@
 
                     <h2>⚠️ Points à améliorer</h2>
 
-                    <ul>
-                        <li>Préciser les réalisations</li>
-                        <li>Adapter le résumé professionnel</li>
-                        <li>Valoriser les projets pertinents</li>
+                    <ul id="points-ameliorer">
+                        <li>En attente de l'analyse...</li>
                     </ul>
 
                 </article>
@@ -168,21 +193,22 @@
 
                 <p><strong>Avant :</strong></p>
 
-                <p class="texte-avant">
-                    Connaissances en informatique.
+                <p class="texte-avant"
+                   id="reformulation-avant">
+                    En attente de l'analyse...
                 </p>
 
                 <p><strong>Après :</strong></p>
 
-                <p class="texte-apres">
-                    Compétences en administration
-                    de systèmes et diagnostic réseau.
+                <p class="texte-apres"
+                   id="reformulation-apres">
+                    En attente de l'analyse...
                 </p>
 
                 <p class="score-note">
-                    Exemple fictif : cette reformulation
-                    doit correspondre aux compétences
-                    réelles du candidat.
+                    Vérifiez que cette reformulation
+                    correspond à vos compétences
+                    et expériences réelles.
                 </p>
 
             </div>

@@ -13,22 +13,56 @@ const message = document.getElementById(
 );
 
 
-// 2. Détecter l'envoi du formulaire
+// 2. Récupérer les champs personnalisés
+
+const choixSecteur = document.getElementById("secteur");
+const autreSecteur = document.getElementById("autre-secteur");
+
+const choixObjectif = document.getElementById("objectif");
+const autreObjectif = document.getElementById("autre-objectif");
+
+
+// 3. Gérer l'option "Autre"
+
+function gererAutre(choix, champ) {
+
+    champ.hidden = choix.value !== "Autre";
+
+    if (choix.value !== "Autre") {
+        champ.value = "";
+    }
+}
+
+choixSecteur.addEventListener("change", function () {
+    gererAutre(choixSecteur, autreSecteur);
+});
+
+choixObjectif.addEventListener("change", function () {
+    gererAutre(choixObjectif, autreObjectif);
+});
+
+// Initialiser l'affichage des champs
+
+gererAutre(choixSecteur, autreSecteur);
+gererAutre(choixObjectif, autreObjectif);
+
+
+// 4. Détecter l'envoi du formulaire
 
 formulaire.addEventListener("submit", function (event) {
 
-    // Empêcher le rechargement de la page
     event.preventDefault();
 
-    // 3. Récupérer les réponses
+
+    // 5. Récupérer les réponses
 
     const poste = document.getElementById("poste").value.trim();
 
     const experience = document.getElementById("experience").value;
 
-    const secteur = document.getElementById("secteur").value;
+    let secteur = choixSecteur.value;
 
-    const objectif = document.getElementById("objectif").value;
+    let objectif = choixObjectif.value;
 
     const formation = document.querySelector(
         'input[name="formation"]:checked'
@@ -37,7 +71,18 @@ formulaire.addEventListener("submit", function (event) {
     const pays = document.getElementById("pays").value.trim();
 
 
-    // 4. Vérifier les réponses
+    // Récupérer les réponses personnalisées
+
+    if (secteur === "Autre") {
+        secteur = autreSecteur.value.trim();
+    }
+
+    if (objectif === "Autre") {
+        objectif = autreObjectif.value.trim();
+    }
+
+
+    // 6. Vérifier les réponses
 
     if (
         poste === "" ||
@@ -53,7 +98,7 @@ formulaire.addEventListener("submit", function (event) {
     }
 
 
-    // 5. Regrouper les informations
+    // 7. Regrouper les informations
 
     const profil = {
         poste: poste,
@@ -65,23 +110,21 @@ formulaire.addEventListener("submit", function (event) {
     };
 
 
-    // 6. Enregistrer les réponses temporairement
+    // 8. Enregistrer les réponses temporairement
 
-    sessionStorage.setItem(
-        "profilAI",
-        JSON.stringify(profil)
-    );
+    sessionStorage.setItem("profilAI", JSON.stringify(profil));
+
+    sessionStorage.removeItem("resultatIA");
 
 
-    // 7. Afficher un message de confirmation
+    // 9. Afficher un message de confirmation
 
     message.textContent =
         "Vos réponses ont été enregistrées avec succès !";
 
 
-    // 8. Afficher une confirmation
+    // 10. Rediriger vers la page d'analyse
 
     window.location.href = "analyse.html";
-    
 
 });
