@@ -1,0 +1,1 @@
+const URL_WEBHOOK = "https://hook.us2.make.com/kd27ue2oq2anp5sn5ji6hphom582b99f";
